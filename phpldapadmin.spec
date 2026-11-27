@@ -1,14 +1,15 @@
 Summary:	phpldapadmin - a web-based LDAP client
 Summary(pl.UTF-8):	phpldapadmin - klient WWW dla LDAP
 Name:		phpldapadmin
-Version:	1.2.1.1
-Release:	3
+Version:	1.2.6.7
+Release:	1
 License:	GPL v2
 Group:		Applications/Databases/Interfaces
-Source0:	http://dl.sourceforge.net/phpldapadmin/%{name}-%{version}.tgz
-# Source0-md5:	9455d33186236059ea6c230841cb48b2
+Source0:	https://github.com/leenooks/phpLDAPadmin/archive/%{version}/%{name}-%{version}.tar.gz
+# Source0-md5:	dd1529ee86bfa48789483f92dee18a54
 Patch0:		%{name}-paths.patch
-URL:		http://phpldapadmin.sourceforge.net/
+Patch1:		%{name}-CVE-2024-9101.patch
+URL:		https://github.com/leenooks/phpLDAPadmin
 BuildRequires:	rpmbuild(macros) >= 1.268
 Requires:	php(gettext)
 Requires:	php(ldap)
@@ -50,8 +51,9 @@ doskonałą przeglądarka LDAP zarówno dla profesjonalistów jak i
 nowicjuszy.
 
 %prep
-%setup -q
+%setup -q -n phpLDAPadmin-%{version}
 %patch -P0 -p1
+%patch -P1 -p1
 
 cat > apache.conf <<'EOF'
 Alias /ldapadmin %{_appdir}/htdocs
